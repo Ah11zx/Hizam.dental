@@ -1,27 +1,34 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>الحزام الطبي | إدارة العروض</title>
-<link rel="stylesheet" href="./style.css"></head><body>
-<header><div><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#00756d"/><path d="M24 13C9 5 9 20 13 25Q18 45 21 31Q24 20 27 31Q31 45 35 25C40 9 32 9 24 13L29 16" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg><b>مجمع الحزام الطبي لطب الأسنان</b><small>معاينة خاصة</small></div></header>
-<main><h1>إدارة العروض</h1><p>جرّب عرضًا واحدًا ببيانات وهمية. التغييرات محفوظة في هذا المتصفح فقط.</p>
-<article><section><h2>تفاصيل العرض</h2><form id=f>
-<label>اسم العرض<input id=titleField required maxlength=70 value="تقويم الأسنان · تجربة"></label>
-<div class="pair"><label>نوع السعر<select id=kind><option>دفعة أولى</option><option>السعر الكامل</option><option>يبدأ من</option></select></label>
-<label>المبلغ بالريال<input id=price type=number min=0.01 step=0.01 inputmode=decimal required placeholder="أدخل مبلغًا تجريبيًا"></label>
-</div><label>الشروط وما يشمله العرض<textarea id=terms rows=2 required maxlength=350 placeholder="وضّح بقية الدفعات إن وجدت"></textarea></label>
-<small>التوقيت المحلي للرياض</small><div class="pair"><label>البداية<input type=datetime-local required id=start></label><label>النهاية<input type=datetime-local required id=end></label>
-</div><label>صورة تجريبية اختيارية<input id=file type=file accept="image/jpeg,image/png,image/webp"></label><button type=button id=removePic hidden>إزالة الصورة</button>
-<nav><button type=button id=save>حفظ مسودة</button><button type=button id=preview>عرض المعاينة</button></nav>
-<output role=status id=note></output></form></section>
-<aside id="card" tabindex="-1"><div class="tabs"><button id="edit" aria-pressed="true">معاينة التعديلات</button><button id="visitor" aria-pressed="false">واجهة الزائر</button></div>
-<mark id="state"></mark>
-<div id="empty" hidden>لا توجد عروض متاحة حاليًا.</div>
-<div id="offer"><figure><img hidden id="photo" alt="صورة العرض التجريبي"><small>طب الأسنان &nbsp; / &nbsp; عرض تجريبي</small><h2 id="nameOut"></h2><strong id="amount"></strong><p id="info"></p><div id="until"></div></figure>
-<details><summary>معاينة طلب الموعد عبر واتساب</summary><p id="msg"></p><small>لن تُرسل الرسالة. يؤكد الاستقبال الموعد لاحقًا.</small></details></div>
-<hr><nav><button id="publish">نشر تجريبي</button><button id="stop">إيقاف العرض</button></nav>
-<button id="undo">تراجع عن آخر نشر أو إيقاف</button>
-<output role="status" id="result"></output></aside></article>
-<footer>لن يظهر أي تعديل على الموقع العام. استخدم صورة تجريبية خالية من بيانات الأشخاص.</footer></main>
-<script type="module" src="./editor.mjs"></script></body></html>
+<title>مجمع الحزام الطبي لطب الأسنان | معاينة خاصة</title>
+<link rel="stylesheet" href="./visitor.css"></head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="#home"><svg width="44" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M31 14C8 -3 2 18 10 29Q17 52 21 33Q24 20 28 34Q34 53 39 27Q48 1 26 10" fill="none" stroke="#00887f" stroke-width="4" stroke-linecap="round"/><path d="M39 0Q39 8 47 8Q39 8 39 16Q39 8 31 8Q39 8 39 0" fill="#103977"/></svg><span>مجمع الحزام الطبي<small>لطب الأسنان</small></span></a>
+<nav id="links"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#team">الأطباء</a><a href="#offers">العروض</a></nav>
+<button class="primary" data-book>طلب موعد</button>
+<button id="menu" aria-label="القائمة" aria-controls="links" aria-expanded="false">☰</button>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap">
+<div class="copy"><div class="location"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>محايل عسير</div>
+<h1>ابتسامتك تبدأ<br><em>من هنا</em></h1>
+<p>اختر الخدمة أو الطبيب الذي تفضّله، وجهّز طلب موعدك ليؤكده فريق الاستقبال.</p>
+<div class="actions"><button class="primary" data-book><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 11h18M8 16h3"/></svg>طلب موعد</button><a class="outline" href="#services">تصفّح الخدمات</a></div>
+</div>
+<img src="./tooth.svg" width="580" height="480" alt="">
+</div></section>
+<div class="demo"><div class="wrap">معاينة خاصة ببيانات تجريبية · لا تُرسل طلبات فعلية<a href="./editor.html">إدارة العرض</a></div></div>
+<section class="wrap block" id="services"><h2>خدمات الأسنان</h2><div id="grid"></div></section>
+<section id="team"><div class="wrap block"><h2>اختيار الطبيب</h2><p>يمكنك تحديد طبيب أو ترك الاختيار لفريق الاستقبال.</p><div id="doctors"></div></div></section>
+<section id="offers" class="wrap block"><h2>العروض</h2><div id="deal"></div></section>
+</main>
+<footer><div class="wrap">مجمع الحزام الطبي لطب الأسنان · محايل عسير<a href="#home">العودة للأعلى</a></div></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="إغلاق">×</button><h2 id="heading">طلب موعد</h2>
+<form><label>الخدمة<select id="service"></select></label><label>الطبيب<select id="doctor"></select></label>
+<p id="context"></p><h3>معاينة رسالة واتساب</h3><p id="message" aria-live="polite"></p>
+<p class="hint">الطلب لا يؤكد الموعد. في هذه المعاينة يمكنك نسخ النص فقط.</p>
+<button type="button" class="primary" id="copy">نسخ نص الطلب</button><output role="status"></output></form></dialog>
+<script type="module" src="./visitor.mjs"></script></body></html>
