@@ -14,10 +14,24 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('links').classList.contains('open')){menu(false);$('menu').focus()}
 })
 const sections=[...document.querySelectorAll('nav a')]
+const header=document.querySelector('header')
+document.addEventListener('focusin',e=>{
+ if(!header.contains(e.target)||e.target.closest('.brand,[data-book]'))menu(false)
+})
 function track(){
- const current=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2?sections.at(-1):sections.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop()
- for(const a of sections) a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')
+ header.classList.toggle('compact',window.scrollY>42)
+ const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2
+ const requested=sections.find(a=>a.hash===location.hash)
+ const visible=requested&&document.querySelector(requested.hash).getBoundingClientRect().top>=0
+ const current=bottom?(visible?requested:sections.at(-1)):sections.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop()
+ for(const a of sections){
+  if(a===current){
+   if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location')
+  }else a.removeAttribute('aria-current')
+ }
 }
+window.addEventListener('hashchange',track)
+window.addEventListener('resize',track)
 window.addEventListener('scroll',track,{passive:true})
 track()
 let offer=null,selected=null,opener
@@ -92,7 +106,48 @@ function sync(){
  area.append(btn)
 }
 sync()
+track()
 window.addEventListener('storage',sync)
 window.addEventListener('pageshow',sync)
 document.addEventListener('visibilitychange',sync)
 setInterval(()=>{if(offer&&phase(offer)!=='متاح الآن'||!offer)sync()},1000)
+
+// Animate only on entry. Re-arm after leaving the viewport, away from the edge.
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+function revealCards(){
+ if(!('IntersectionObserver' in window)||!Element.prototype.animate)return
+ const ready=new Set()
+ const running=new Map()
+ const observer=new IntersectionObserver(entries=>{
+  const batch=new Map()
+  for(const {target,intersectionRatio,isIntersecting,boundingClientRect:rect} of entries){
+   if(!isIntersecting){ready.add(target);continue}
+   if(intersectionRatio<.12||!ready.delete(target)||target.matches(':focus'))continue
+   const group=target.parentElement
+   const index=batch.get(group)||0
+   batch.set(group,index+1)
+   const offset=rect.top<innerHeight/2?-18:22
+   running.get(target)?.cancel()
+   const animation=target.animate([
+    {opacity:.35,translate:'0 '+offset+'px'},
+    {opacity:1,translate:'0 0'}
+   ],{duration:430,delay:Math.min(index,5)*65,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'})
+   running.set(target,animation)
+   animation.onfinish=()=>running.delete(target)
+  }
+ },{threshold:[0,.12]})
+ function reset(){
+  observer.disconnect()
+  for(const animation of running.values())animation.cancel()
+  running.clear()
+  ready.clear()
+  if(motion.matches)for(const item of document.querySelectorAll('.tile,.person,#deal')){
+   ready.add(item)
+   observer.observe(item)
+  }
+ }
+ document.addEventListener('focusin',e=>running.get(e.target)?.cancel())
+ motion.addEventListener('change',reset)
+ reset()
+}
+revealCards()
