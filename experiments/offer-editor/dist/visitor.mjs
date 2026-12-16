@@ -1,3 +1,4 @@
+import {clinic,channelLinks} from './contact.mjs'
 import {phase,summary,request} from './offer.mjs'
 import {services,doctors,optionsFor,message} from './catalog.mjs'
 const $=id=>document.getElementById(id)
@@ -151,3 +152,15 @@ function revealCards(){
  reset()
 }
 revealCards()
+
+for(const el of document.querySelectorAll('[data-clinic]')){
+ el.textContent=clinic[el.dataset.clinic]
+}
+document.title=clinic.name+' '+clinic.specialty+' | معاينة خاصة'
+for(const [label,href] of channelLinks(clinic)){
+ const link=make('a',label)
+ link.href=href
+ link.className='outline'
+ link.rel='noreferrer'
+ $('channels').append(link)
+}
