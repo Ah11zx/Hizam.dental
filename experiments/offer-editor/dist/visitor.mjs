@@ -16,6 +16,15 @@ document.addEventListener('keydown',e=>{
 })
 const sections=[...document.querySelectorAll('nav a')]
 const header=document.querySelector('header')
+const hero=document.querySelector('.hero')
+if($('match')){
+ hero.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!motion.matches)return
+  const box=hero.getBoundingClientRect()
+  hero.style.setProperty('--glow-x',e.clientX-box.left+'px')
+  hero.style.setProperty('--glow-y',e.clientY-box.top+'px')
+ })
+}
 document.addEventListener('focusin',e=>{
  if(!header.contains(e.target)||e.target.closest('.brand,[data-book]'))menu(false)
 })
@@ -36,13 +45,21 @@ window.addEventListener('resize',track)
 window.addEventListener('scroll',track,{passive:true})
 track()
 let offer=null,selected=null,opener
+const match=$('match')
 const service=$('service'),doctor=$('doctor'),out=document.querySelector('output')
 service.add(new Option('أحتاج مساعدة في الاختيار',-1))
 services.forEach(([name,path],i)=>{
  service.add(new Option(name,i))
+ match?.add(new Option(name,i))
  const btn=make('button','')
  btn.className='tile'
- btn.innerHTML=icon(path)
+ if(match){
+  const picture=make('i','')
+  picture.className='miniature'
+  picture.setAttribute('aria-hidden','true')
+  picture.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*100+'%'
+  btn.append(picture)
+ }else btn.innerHTML=icon(path)
  btn.append(make('strong',name),make('span','طلب موعد'))
  btn.onclick=()=>openRequest(btn,i)
  $('grid').append(btn)
@@ -54,9 +71,18 @@ doctors.forEach((d,i)=>{
  const info=make('div','')
  info.append(make('strong',d.name),make('span','طلب موعد'))
  btn.append(info)
- btn.onclick=()=>openRequest(btn,-1,i)
+ btn.onclick=()=>openRequest(btn,match?+match.value:-1,i)
  $('doctors').append(btn)
 })
+if(match){
+ match.onchange=()=>{
+  const eligible=optionsFor(+match.value)
+  Array.from($('doctors').children).forEach((card,i)=>card.hidden=!eligible.includes(doctors[i]))
+ }
+ $('anyone').onclick=()=>openRequest($('anyone'),+match.value)
+ window.addEventListener('pageshow',match.onchange)
+ match.onchange()
+}
 function refreshText(){
  out.textContent=''
  $('message').textContent=selected?request(selected):message(+service.value,doctors[+doctor.value])
