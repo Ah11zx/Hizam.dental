@@ -1,0 +1,21 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,existsSync} from 'node:fs'
+import {clinic,channelLinks} from './dist/contact.mjs'
+const directions={approved:true,date:'2026-12-16',source:'fixture',value:'https://www.google.com/maps/search/?api=1&query=fixture'}
+test('hide unverified clinic channels',()=>{
+ assert.deepEqual(channelLinks(clinic),[])
+ for(const edit of [{approved:false},{source:' '},{date:'2026-02-31'},{value:'https://www.google.com.invalid/maps/'}])
+  assert.deepEqual(channelLinks({directions:{...directions,...edit}}),[])
+})
+test('independent approved fixture without outbound requests',()=>{
+ assert.equal(channelLinks({directions})[0][1],directions.value)
+})
+test('local assets and navigation targets exist',()=>{
+ const html=readFileSync('dist/index.html','utf8')
+ for(const [,path] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+  if(path.startsWith('#'))assert.ok(html.includes('id="'+path.slice(1)+'"'))
+  else assert.ok(existsSync('dist/'+path))
+ }
+ for(const [,key] of html.matchAll(/data-clinic="([^"]+)"/g))assert.ok(clinic[key])
+})
