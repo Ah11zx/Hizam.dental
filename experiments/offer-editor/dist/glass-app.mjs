@@ -459,7 +459,7 @@ dockButtons.forEach(btn => {
   btn.onclick = () => applyConcept(btn.dataset.view, true)
 })
 
-const initialParam = new URLSearchParams(location.search).get('view')?.toUpperCase()
+const initialParam = document.documentElement.dataset.edition === 'pearl' ? 'C' : new URLSearchParams(location.search).get('view')?.toUpperCase()
 let savedConcept = null
 try { savedConcept = localStorage.getItem(conceptKey) } catch {}
 applyConcept(validConcepts.includes(initialParam) ? initialParam : (validConcepts.includes(savedConcept) ? savedConcept : 'A'), false)
@@ -534,3 +534,4 @@ function initReveals() {
 
 initReveals()
 trackScroll()
+
