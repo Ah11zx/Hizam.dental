@@ -1,0 +1,68 @@
+/* Pearl on Asir */
+#hero{min-height:0;padding:116px 0 38px}
+#hero .hero-grid{min-height:0}
+#hero .hero-stage{max-width:460px}
+#hero .stage-backplate,#hero .stage-orbit{display:none}
+#hero .hero-mountains{background:linear-gradient(180deg,#f8fdfbba,transparent 55%,#f8fbfa 100%),url(./asir.webp) center 80%/cover}
+#hero .pearl-frame img,#hero .sparkle{animation:none}
+#hero .pearl-frame{width:91%}
+#hero .hero-lead{max-width:31em}
+.meet{display:inline-block;margin-top:12px;padding:10px 3px;color:#076657;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#site-header .header-inner{border-radius:20px 20px 34px 34px}
+#services{padding-top:0}
+#services .services-shell{padding:clamp(22px,4vw,50px);background:radial-gradient(ellipse at 0% 15%,#13585699,transparent 62%),linear-gradient(145deg,#062b30,#02191e 75%);box-shadow:0 18px 40px #00393420}
+#services .services-shell:before{content:"";position:absolute;inset:0;background:url(./wave.webp) center/cover;opacity:.22;pointer-events:none;mix-blend-mode:screen}
+#services .section-head{position:relative;margin-bottom:24px}
+#grid .tile{background:linear-gradient(130deg,#e5fffb16,#82fbe806);border:1px solid #bbffec35;backdrop-filter:blur(10px);box-shadow:inset 0 1px #ffffff14}
+#grid .tile:hover,#grid .tile:focus-visible{background-color:#0a585766;border-color:#70e5bf}
+#grid .tile-meta{color:#bff7e6;background:#053b39}
+#grid .tile-index{color:#bceadd}
+#team .person{border-radius:24px;background:linear-gradient(115deg,#e4f6f2,#fff 77%);box-shadow:0 8px 24px #053a3510}
+#team .person-avatar{background:#094e4a;color:#adfbe3}
+#team .filter-chip{min-height:44px}
+#team .filter-chips{flex-wrap:wrap}
+#offers .deal-content{border-inline-start:3px solid #58dcb1;padding-inline-start:20px}
+@media(min-width:981px){
+ #grid.services-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+ #grid .tile{grid-column:span 4;grid-row:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:14px 6px;padding:21px;align-items:center;min-height:174px}
+ #grid .tile-0{grid-column:span 5;grid-row:span 2;background:radial-gradient(circle at 35% 48%,#57e8c431,transparent 62%),#ffffff0c}
+ #grid .tile-1,#grid .tile-2{grid-column:span 7}
+ #grid .tile .tile-top{grid-area:1/1/2/3;margin:0}
+ #grid .tile .tile-body{grid-area:2/1;gap:12px}
+ #grid .tile .tile-visual{grid-area:2/2;margin:0}
+ #grid .tile .miniature{width:clamp(80px,7vw,102px)}
+ #grid .tile-1 .miniature,#grid .tile-2 .miniature{width:116px}
+ #grid .tile-0 .tile-visual{grid-area:2/1/3/3}
+ #grid .tile-0 .miniature{width:210px}
+ #grid .tile-0 .tile-body{grid-area:3/1/4/3;flex-direction:row;justify-content:space-between;align-items:center}
+}
+@media(max-width:980px){
+ #hero{padding:94px 0 18px}
+ #hero .hero-grid{gap:4px;text-align:center;grid-template-columns:1fr}
+ #hero .hero-actions{justify-content:center}
+ #hero .hero-lead{margin:10px auto 0}
+ #hero .hero-stage{max-width:min(75vw,320px);padding:0}
+ #hero .hero-title{margin-top:10px}
+ #hero .hero-actions{margin-top:17px}
+ .meet{margin-top:3px}
+ #services .services-shell{padding:24px 16px}
+ #grid.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #grid .tile{grid-column:auto;grid-row:auto;display:flex;flex-direction:column;align-items:stretch;padding:14px 10px;min-width:0;gap:6px}
+ #grid .tile .tile-top{margin:0}
+ #grid .tile .tile-visual{margin:auto}
+ #grid .tile .miniature{width:min(21vw,110px)}
+ #grid .tile .tile-body strong{font-size:.92rem}
+ #grid .tile-0,#grid .tile-3{grid-column:span 2;display:grid;grid-template-columns:1fr auto;align-items:center}
+ #grid :is(.tile-0,.tile-3) .tile-top{grid-area:1/1/2/3}
+ #grid :is(.tile-0,.tile-3) .tile-body{grid-area:2/1}
+ #grid :is(.tile-0,.tile-3) .tile-visual{grid-area:2/2}
+ #grid :is(.tile-0,.tile-3) .miniature{width:96px}
+}
+@media(max-width:370px){#grid .tile-index{display:none}#grid .tile .tile-body strong{font-size:.82rem}}
+@media(max-width:355px){
+ #site-header .header-inner{padding-inline:6px;gap:4px}
+ #site-header .header-actions,#site-header .brand{gap:4px}
+ #site-header .brand-text strong{white-space:normal;line-height:1.35}
+ #site-header .brand-mark{width:32px;height:32px}
+ #site-header .header-cta{padding-inline:7px;white-space:nowrap}
+}

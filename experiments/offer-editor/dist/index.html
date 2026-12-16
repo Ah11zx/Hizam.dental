@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-concept="A" lang="ar" dir="rtl">
+<html data-concept="C" data-edition="pearl" lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,7 +10,7 @@
 <link rel="preload" href="./asir.webp" as="image">
 <link rel="stylesheet" href="./glass-concepts.css">
 <link rel="icon" href="./header-logo.png">
-</head>
+<link rel="stylesheet" href="./emerald.css"></head>
 <body>
 <!-- Subtle scroll progress beam -->
 <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
@@ -80,8 +80,7 @@
         </h1>
 
         <p class="hero-lead">
-          عناية بأسنانك وأسنان عائلتك في قلب <span data-clinic="city"></span>. اختر خدمتك أو طبيبك واطلب موعدك مع فريق الاستقبال.
-        </p>
+          اختر خدمتك أو طبيبك، وسيُنسّق معك فريق الاستقبال موعد الزيارة.</p>
 
         <div class="hero-actions">
           <button type="button" class="btn-primary btn-lg" data-book>
@@ -94,17 +93,7 @@
           </a>
         </div>
 
-        <!-- Factual quick architectural cues (strictly derived from real clinic catalog) -->
-        <div class="hero-facets" aria-label="نظرة سريعة">
-          <div class="facet-chip">
-            <strong id="stat-services">٦</strong>
-            <span>خدمات تخصصية</span>
-          </div>
-          <div class="facet-chip">
-            <strong data-clinic="city"></strong>
-            <span>عناية لك ولعائلتك</span>
-          </div>
-        </div>
+        <a class="meet" href="#team">تعرّف على الأطباء ←</a>
       </div>
 
       <div class="hero-stage" id="hero-stage">
@@ -121,12 +110,6 @@
           <span class="sparkle sp-3" aria-hidden="true"></span>
         </figure>
 
-        <!-- Floating architectural glass lens card (styled differently in A / B / C) -->
-        <button type="button" class="stage-lens" data-book>
-          <span class="lens-kicker" data-clinic="specialty"></span>
-          <strong class="lens-title">جهّز طلب موعدك في خطوات بسيطة</strong>
-          <span class="lens-action">ابدأ الآن <span aria-hidden="true">←</span></span>
-        </button>
       </div>
     </div>
   </section>
@@ -138,10 +121,10 @@
         <div class="head-copy">
           <span class="eyebrow">العناية التخصصية</span>
           <h2>خدمات الأسنان</h2>
-          <p class="section-sub">اختر الخدمة التي تهمّك لبدء تجهيز طلب الموعد مباشرة.</p>
+          <p class="section-sub">اختر الخدمة، ثم حدّد طبيبك أو اترك الاختيار للاستقبال.</p>
         </div>
         <button type="button" class="btn-subtle help-trigger" data-book>
-          <span>تحتاج مساعدة في الاختيار؟</span>
+          <span>أحتاج مساعدة في الاختيار</span>
           <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
         </button>
       </div>
@@ -188,7 +171,7 @@
       <div class="choose-panel">
         <div class="choose-head">
           <span class="eyebrow">فريق العناية</span>
-          <h2>من تفضّل لزيارتك؟</h2>
+          <h2>اختر طبيبك</h2>
           <p>اختر خدمة لتظهر لك أسماء الأطباء المرتبطين بها، أو اترك الاختيار لفريق الاستقبال.</p>
         </div>
 
@@ -279,29 +262,11 @@
     <small>معاينة خاصة · بيانات تجريبية دون إرسال</small>
     <div class="footer-links">
       <a href="./editor.html">إدارة العرض</a>
-      <a href="./compare.html">مقارنة التصاميم</a>
+      <a href="./compare.html">التصاميم السابقة</a>
     </div>
   </div>
 </footer>
 
-<!-- Floating Liquid-Glass A/B/C Concept Switcher -->
-<aside class="concept-dock" aria-label="التبديل بين التصورات التصميمية">
-  <div class="dock-inner" role="group" aria-label="اختر التصور التصميمي">
-    <span class="dock-indicator" id="dock-indicator" aria-hidden="true"></span>
-    <button type="button" class="dock-btn" data-view="A" aria-pressed="true">
-      <span class="dock-letter">A</span>
-      <span class="dock-label">الزمرد الداكن</span>
-    </button>
-    <button type="button" class="dock-btn" data-view="B" aria-pressed="false">
-      <span class="dock-letter">B</span>
-      <span class="dock-label">اللؤلؤ المضيء</span>
-    </button>
-    <button type="button" class="dock-btn" data-view="C" aria-pressed="false">
-      <span class="dock-letter">C</span>
-      <span class="dock-label">التوازن الفاخر</span>
-    </button>
-  </div>
-</aside>
 
 <!-- Booking Request Modal -->
 <dialog id="booking-dialog" aria-labelledby="heading">
@@ -333,3 +298,4 @@
 <script type="module" src="./glass-app.mjs"></script>
 </body>
 </html>
+
