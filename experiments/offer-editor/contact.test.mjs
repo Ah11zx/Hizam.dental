@@ -19,3 +19,10 @@ test('local assets and navigation targets exist',()=>{
  }
  for(const [,key] of html.matchAll(/data-clinic="([^"]+)"/g))assert.ok(clinic[key])
 })
+test('each concept has artwork and keeps the repository logo',()=>{
+ const css=readFileSync('dist/concepts.css','utf8')
+ for(const [,path] of css.matchAll(/url\\('([^']+)'\\)/g))assert.ok(existsSync('dist/'+path))
+ const html=readFileSync('dist/index.html','utf8')
+ for(const view of 'ABC')assert.ok(html.includes('data-view="'+view+'"'))
+ assert.ok(html.includes('src="./header-logo.png"'))
+})
