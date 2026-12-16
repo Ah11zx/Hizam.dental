@@ -125,3 +125,13 @@ dialog h2{margin-bottom:4px}
  .hero .actions>*{padding-inline:9px}
  .help{min-height:32px}
 }
+
+[data-theme=D] .art{animation:none;pointer-events:auto}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.art.live{background-image:none}
+.art .toggle{position:absolute;bottom:0;left:0;z-index:3;border:1px solid #b3ded7;color:#075962;background:#ffffffeb;font:14px SansArabic,sans-serif;border-radius:30px;padding:0 15px;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.art i{animation:none!important}}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.art.lit svg{display:block}
+.art.lit g{stroke-dasharray:12 110;animation:emerald 14s ease-in-out infinite}
+@keyframes emerald{0%,100%{stroke-dashoffset:14;opacity:0}12%,76%{opacity:.95}90%,100%{stroke-dashoffset:-104;opacity:0}}
