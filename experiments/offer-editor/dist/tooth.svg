@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480" fill="none">
+<style>
+@media (prefers-reduced-motion:no-preference){
+ .crown{animation:float 4.6s ease-in-out}
+ .satellites{transform-origin:285px 240px;animation:orbit 4.8s ease-in-out}
+ @keyframes float{50%{transform:translateY(-13px)}}
+ @keyframes orbit{50%{transform:rotate(9deg)}}
+}
+</style>
 <defs>
 <radialGradient id="glow"><stop stop-color="#63d9cc"/><stop offset="1" stop-color="#9be3de" stop-opacity="0"/></radialGradient>
 <linearGradient id="body" x2=".94" y2=".36"><stop stop-color="#8cb4c8"/><stop offset=".12" stop-color="#d6e8f5"/><stop offset=".36" stop-color="#fff"/><stop offset=".62" stop-color="#f4faff"/><stop offset=".83" stop-color="#c7deed"/><stop offset="1" stop-color="#73afc1"/></linearGradient>
@@ -14,14 +22,14 @@
 <g transform="rotate(-19 285 240)">
 <ellipse cx="285" cy="240" rx="262" ry="72" stroke="url(#ring)" stroke-width="4"/>
 </g>
-<g transform="rotate(12 289 233)">
+<g class="crown"><g transform="rotate(12 289 233)">
 <path d="M288 101C219 76 169 77 153 145C141 197 171 226 183 259C198 306 194 397 234 400C261 403 255 285 287 282C320 279 313 403 348 398C385 394 384 299 399 254C410 222 448 163 410 115C381 79 338 80 288 101" fill="url(#body)"/>
 <path d="M226 389C237 313 253 251 287 254Q322 253 339 360C321 299 309 267 287 273C256 274 249 386 226 389" fill="#699cb9" filter="url(#blur)" opacity=".65"/>
 <path d="M286 101C221 68 155 87 153 157C152 233 195 259 260 240C297 229 330 254 376 237C432 216 440 124 394 98Q359 73 286 101" fill="url(#cap)"/>
 <path d="M210 102C267 86 294 136 347 105Q308 148 268 126Z" fill="#87a7c0" opacity=".6" filter="url(#blur)"/>
 <path d="M180 164Q179 102 244 106M345 106Q391 96 403 142" stroke="white" stroke-width="11" stroke-linecap="round" opacity=".95"/>
-</g>
+</g></g>
 <path d="M23 240A262 72 0 0 0 547 240" transform="rotate(-19 285 240)" stroke="url(#ring)" stroke-width="5"/>
-<circle cx="90" cy="296" r="20" fill="url(#orb)"/><circle cx="457" cy="96" r="13" fill="url(#orb)"/><circle cx="441" cy="345" r="25" fill="url(#orb)"/>
-<use href="#star" x="145" y="112"/><use href="#star" x="470" y="254"/><use href="#star" transform="translate(120 145) scale(.5)"/>
+<g class="satellites"><circle cx="90" cy="296" r="20" fill="url(#orb)"/><circle cx="457" cy="96" r="13" fill="url(#orb)"/><circle cx="441" cy="345" r="25" fill="url(#orb)"/>
+</g><use href="#star" x="145" y="112"/><use href="#star" x="470" y="254"/><use href="#star" transform="translate(120 145) scale(.5)"/>
 </svg>
