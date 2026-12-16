@@ -84,7 +84,7 @@ dialog{padding:20px}
 
 /* Keep the hero in place while the glass header contracts. */
 :root{--bar:92px;--short:66px;scroll-padding-top:78px}
-header{position:fixed;inset:0 0 auto;background:transparent;box-shadow:none}
+header{--curve:clamp(24px,5vw,32px);border-radius:0 0 var(--curve) var(--curve);position:fixed;inset:0 0 auto;background:transparent;box-shadow:none}
 .row{height:var(--bar)}
 .hero{padding-top:var(--bar);overflow:hidden}
 header.compact,header:has(.open){
@@ -135,7 +135,8 @@ h2{margin-bottom:20px}
 @media(max-width:800px){
  :root{--bar:76px;--short:62px;scroll-padding-top:70px}
  #menu{height:44px;width:44px}
- nav.open{max-height:calc(100dvh - var(--bar));overflow:auto;gap:6px}
+ header:has(nav.open){border-radius:0}
+ nav.open{border-radius:0 0 var(--curve) var(--curve);max-height:calc(100dvh - var(--bar));overflow:auto;gap:6px}
 }
 @media(max-width:680px){
  .location{margin:auto;font-size:.86rem}
