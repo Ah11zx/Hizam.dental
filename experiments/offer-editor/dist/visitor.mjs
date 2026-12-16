@@ -24,7 +24,7 @@ function track(){
  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2
  const requested=sections.find(a=>a.hash===location.hash)
  const visible=requested&&document.querySelector(requested.hash).getBoundingClientRect().top>=0
- const current=bottom?(visible?requested:sections.at(-1)):sections.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop()
+ const current=bottom?(visible?requested:sections.at(-1)):sections.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<header.getBoundingClientRect().bottom+26).pop()
  for(const a of sections){
   if(a===current){
    if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location')
